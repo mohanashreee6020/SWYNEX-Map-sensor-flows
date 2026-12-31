@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal supplied input,All 160 rows accepted; 0 rejected,160 accepted; 0 rejected,PASS,evidence/pipeline-run.txt
+T02,Missing or empty required field,Row rejected with missing-field error,0 accepted; 1 rejected; missing required field; invalid timestamp,PASS,evidence/validation-results.txt
+T03,"Constraint violation (negative watts, zero voltage, invalid status)",Row rejected and all three violations reported,"0 accepted; 1 rejected; watts must be >= 0; voltage must be > 0; status must be open, pending, or closed",PASS,evidence/validation-results.txt

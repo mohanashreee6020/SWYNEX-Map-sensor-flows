@@ -1,0 +1,21 @@
+Validation executed locally using src/validate_sensor_data.py
+
+T01 Normal supplied input
+Expected: All 160 rows accepted; 0 rejected
+Observed: 160 accepted; 0 rejected
+Result: PASS
+Evidence: evidence/pipeline-run.txt
+
+T02 Missing or empty required field
+Expected: Row rejected with missing-field error
+Observed: 0 accepted; 1 rejected; missing required field; invalid timestamp
+Result: PASS
+Evidence: evidence/validation-results.txt
+
+T03 Constraint violation (negative watts, zero voltage, invalid status)
+Expected: Row rejected and all three violations reported
+Observed: 0 accepted; 1 rejected; watts must be >= 0; voltage must be > 0; status must be open, pending, or closed
+Result: PASS
+Evidence: evidence/validation-results.txt
+
+Dataset summary: 160 rows, 160 valid, 0 rejected.
